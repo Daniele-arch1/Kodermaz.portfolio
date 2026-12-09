@@ -45,10 +45,10 @@
 <!-- VERSIONE CSS: quando cambi un file .css, cambia il numero dopo ?v= (es. la data)
      in tutte e tre le pagine. Cosi' i browser scaricano subito il file nuovo
      invece di tenere quello vecchio in memoria. -->
-<link rel="stylesheet" href="css/caratteri-moodboard.css?v=20261114t">
-<link rel="stylesheet" href="css/style.css?v=20261114t">
+<link rel="stylesheet" href="css/caratteri-moodboard.css?v=20261209i">
+<link rel="stylesheet" href="css/style.css?v=20261209i">
 <!-- Font, colori e hero della mood board (Figma, lavoro-CFF): si legge dopo style.css -->
-<link rel="stylesheet" href="css/moodboard.css?v=20261114t">
+<link rel="stylesheet" href="css/moodboard.css?v=20261209i">
 <!-- DATI STRUTTURATI: dicono a Google chi sei e come si chiama il sito, in un
      formato che legge al volo. Non si vedono in pagina. Se cambi citta', email o
      profili social, cambiali anche qui. Spiegazione: seo/dati-strutturati.md -->
@@ -137,7 +137,7 @@
   <!-- CHI SONO: modifica qui la tua bio -->
   <section id="chi-sono" class="about">
     <div class="container">
-      <h2 class="reveal">Costruisco il mio portfolio un progetto alla volta.</h2>
+      <h2 class="reveal">Chi sono</h2>
 
       <div class="about-layout">
 
@@ -149,12 +149,7 @@
 
         <div class="about-copy">
           <p class="about-text about-text-lead reveal">
-            Mi presento, sono Daniele Kodermaz. La mia carriera da graphic designer inizia con lo studio
-            di grafica e comunicazione. Successivamente ho fatto qualche progetto su richiesta per
-            conoscenti. La mia presenza sul web inizia con l'apertura di un account per fare live
-            streaming: durante quel periodo ho creato grafiche per il mio canale. Nel 2025 ho
-            partecipato a un corso online per la progettazione di siti web. Attualmente sto
-            sperimentando il mondo relativo all'IA per facilitare il mio lavoro.
+            Mi presento, sono Daniele Kodermaz. La mia passione da graphic designer inizia con lo studio di grafica e comunicazione. Successivamente ho fatto qualche progetto su richiesta. La mia presenza sul web inizia con l'apertura di un account per fare live streaming e, con l'utilizzo di programmi come Illustrator, Photoshop e Premiere, ho creato grafiche e contenuti per i miei canali social. Nel 2025 ho partecipato a un corso online per la progettazione di siti web dove ho imparato a usare Figma e il processo strategico di creazione di pagine web e applicazioni. Attualmente sto sperimentando il mondo relativo all'IA per facilitare il mio lavoro.
           </p>
           <p class="about-text reveal">
             Sto costruendo il mio portfolio attraverso progetti pratici, sperimentazione e formazione
@@ -166,7 +161,7 @@
                js/corso-gol.js. I valori qui sotto sono solo la riserva se quel file manca. -->
           <ul class="edu-list">
 
-            <li class="edu-card edu-card-wip reveal" data-ore-fatte="0" data-ore-totali="245">
+            <li class="edu-card edu-card-wip reveal" data-ore-fatte="0" data-ore-totali="246">
               <div class="edu-head">
                 <h3>Corso GOL — Tecniche base di digital marketing</h3>
                 <span class="edu-badge edu-badge-wip">In corso</span>
@@ -439,10 +434,16 @@
   </div>
 </div>
 
-<script src="js/lingua.js?v=20261114t"></script>
+<!-- TORNA SU: compare dopo un po' di scorrimento, la gestione sta in js/script.js -->
+<button type="button" class="torna-su" id="tornaSu" aria-label="Torna su" hidden>
+  <svg class="torna-su-freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="torna-su-freccia torna-su-carica" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="js/lingua.js?v=20261209i"></script>
 <script src="js/consenso.js"></script>
 <script src="js/corso-gol.js"></script>
 <script src="js/modulo.js"></script>
-<script src="js/script.js?v=20261114t"></script>
+<script src="js/script.js?v=20261209i"></script>
 </body>
 </html>

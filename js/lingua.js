@@ -11,6 +11,7 @@ var LINGUA = (function () {
     // navigazione e intestazione
     "Vai al contenuto": "Skip to content",
     "Chi sono": "About me",
+    "Torna su": "Back to top",
     "Progetti": "Projects",
     "Strumenti": "Tools",
     "Contattami": "Contact me",
@@ -26,9 +27,8 @@ var LINGUA = (function () {
     "Vedi i progetti": "See the projects",
 
     // chi sono
-    "Costruisco il mio portfolio un progetto alla volta.": "Building my portfolio one project at a time.",
-    "Mi presento, sono Daniele Kodermaz. La mia carriera da graphic designer inizia con lo studio di grafica e comunicazione. Successivamente ho fatto qualche progetto su richiesta per conoscenti. La mia presenza sul web inizia con l'apertura di un account per fare live streaming: durante quel periodo ho creato grafiche per il mio canale. Nel 2025 ho partecipato a un corso online per la progettazione di siti web. Attualmente sto sperimentando il mondo relativo all'IA per facilitare il mio lavoro.":
-      "Let me introduce myself: I'm Daniele Kodermaz. My career as a graphic designer began with studying graphic design and communication. After that I did a few projects on request for people I know. My presence online started when I opened a live streaming account: during that time I created the graphics for my channel. In 2025 I took an online course in web design. Right now I'm exploring what AI can do to support my work.",
+    "Mi presento, sono Daniele Kodermaz. La mia passione da graphic designer inizia con lo studio di grafica e comunicazione. Successivamente ho fatto qualche progetto su richiesta. La mia presenza sul web inizia con l'apertura di un account per fare live streaming e, con l'utilizzo di programmi come Illustrator, Photoshop e Premiere, ho creato grafiche e contenuti per i miei canali social. Nel 2025 ho partecipato a un corso online per la progettazione di siti web dove ho imparato a usare Figma e il processo strategico di creazione di pagine web e applicazioni. Attualmente sto sperimentando il mondo relativo all'IA per facilitare il mio lavoro.":
+      "Let me introduce myself: I'm Daniele Kodermaz. My passion for graphic design began with studying graphic design and communication. After that I did a few projects on request. My presence online started when I opened a live streaming account and, using software such as Illustrator, Photoshop and Premiere, I created graphics and content for my social channels. In 2025 I took an online web design course where I learned to use Figma and the strategic process of creating web pages and applications. Right now I'm exploring what AI can do to support my work.",
     "Sto costruendo il mio portfolio attraverso progetti pratici, sperimentazione e formazione continua. Il mio obiettivo è lavorare in un'azienda nel mio ambito di interesse e continuare a sperimentare e imparare.":
       "I'm building my portfolio through hands-on projects, experimentation and continuous training. My goal is to work for a company in my field and keep experimenting and learning.",
     "Ritratto di Daniele Kodermaz": "Portrait of Daniele Kodermaz",

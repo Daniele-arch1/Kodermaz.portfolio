@@ -361,3 +361,66 @@ aggiornaVoceAttiva();
   }
   requestAnimationFrame(giro);
 })();
+
+
+// ============ BORDO DELLE CARD CHE SEGUE IL MOUSE ============
+// Scrive in --mx e --my la posizione del puntatore dentro la card. La luce
+// non salta: a ogni fotogramma si avvicina un po' al puntatore, cosi' il
+// movimento resta fluido anche con il mouse veloce. Vale anche per le copie
+// della fila a scorrimento, perche' ascolta l'intera pagina.
+(function () {
+  if (window.matchMedia("(hover: none)").matches) return;
+  const stati = new Map();
+  let inCorso = false;
+
+  function passo() {
+    inCorso = false;
+    stati.forEach((s, card) => {
+      s.x += (s.tx - s.x) * 0.2;
+      s.y += (s.ty - s.y) * 0.2;
+      card.style.setProperty("--mx", s.x.toFixed(1) + "px");
+      card.style.setProperty("--my", s.y.toFixed(1) + "px");
+      if (Math.abs(s.tx - s.x) > 0.3 || Math.abs(s.ty - s.y) > 0.3) inCorso = true;
+    });
+    if (inCorso) requestAnimationFrame(passo);
+  }
+
+  document.addEventListener("pointermove", (e) => {
+    const card = e.target.closest && e.target.closest(".tool-card, .btn, .tools-arrow, .lingua-switch, .edu-card, .project-card:not(.project-card-placeholder)");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    // se la card e' ingrandita al passaggio, si riporta alla misura reale
+    const k = card.offsetWidth / r.width || 1;
+    const tx = (e.clientX - r.left) * k;
+    const ty = (e.clientY - r.top) * k;
+    let s = stati.get(card);
+    if (!s) { s = { x: tx, y: ty, tx: tx, ty: ty }; stati.set(card, s); }
+    s.tx = tx; s.ty = ty;
+    if (!inCorso) { inCorso = true; requestAnimationFrame(passo); }
+  }, { passive: true });
+
+  document.addEventListener("pointerout", (e) => {
+    const card = e.target.closest && e.target.closest(".tool-card, .btn, .tools-arrow, .lingua-switch, .edu-card, .project-card:not(.project-card-placeholder)");
+    if (card && !card.contains(e.relatedTarget)) stati.delete(card);
+  });
+})();
+
+// ============ TORNA SU ============
+// Il pulsante compare dopo 500px di scorrimento e riporta in cima.
+(function () {
+  const su = document.getElementById("tornaSu");
+  if (!su) return;
+  su.hidden = false;
+  let visibile = false;
+  function controlla() {
+    const ora = window.scrollY > 500;
+    if (ora !== visibile) { visibile = ora; su.classList.toggle("is-visibile", ora); su.tabIndex = ora ? 0 : -1; }
+  }
+  su.tabIndex = -1;
+  su.addEventListener("click", () => {
+    const fermo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: fermo ? "auto" : "smooth" });
+  });
+  window.addEventListener("scroll", controlla, { passive: true });
+  controlla();
+})();

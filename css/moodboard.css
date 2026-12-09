@@ -250,21 +250,29 @@ section h2{ font-size: clamp(32px, 4.4vw, 48px); }
 }
 .hero-text a:hover{ color: var(--giallo); }
 
-/* HOVER CARD STRUMENTI: una barra rossa sale lungo il lato sinistro
+/* HOVER CARD STRUMENTI: il bordo si illumina dove passa il mouse
    e il nome del programma si sposta di poco a destra */
 .tool-card{ position: relative; overflow: hidden; }
 .tool-card:hover{ border-color: var(--border); }
+/* BORDO CHE SEGUE IL MOUSE: sul bordo della card si accende una luce rossa
+   proprio dove si trova il puntatore, e la segue con un movimento morbido.
+   La posizione (--mx, --my) la aggiorna js/script.js. Il colore resta
+   sempre il rosso della mood board, cambia solo dove si accende. */
 .tool-card::before{
   content: "";
   position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  background: var(--accent);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(170px circle at var(--mx, 50%) var(--my, 50%), var(--accent) 0%, var(--accent) 25%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
 }
-.tool-card:hover::before{ transform: scaleY(1); }
+.tool-card:hover::before{ opacity: 1; }
 .tool-name, .tool-role{ transition: transform .3s cubic-bezier(.2, .7, .2, 1), color .3s ease; }
 .tool-card:hover .tool-name{ transform: translateX(6px); color: var(--accent); }
 .tool-card:hover .tool-role{ transform: translateX(6px); }
@@ -292,7 +300,7 @@ section h2{ font-size: clamp(32px, 4.4vw, 48px); }
   .contact-alt{ order: 2; }
 }
 
-/* HOVER CARD PROGETTI: stessa barra rossa delle card strumenti.
+/* HOVER CARD PROGETTI: bordo che si illumina dove passa il mouse.
    Se la card ha un'immagine (.project-img), si ingrandisce di poco. */
 .project-card{ position: relative; overflow: hidden; }
 .project-card:hover{ border-color: var(--border); transform: none; }
@@ -307,18 +315,23 @@ section h2{ font-size: clamp(32px, 4.4vw, 48px); }
 .project-card{ border-radius: 12px; }
 .project-card .project-img{ border-radius: 8px; }
 .project-card.project-card-featured:hover{ transform: scale(1.008); }
+/* Bordo che segue il mouse, come le card degli strumenti e i pulsanti */
 .project-card::before{
   content: "";
   position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  background: var(--accent);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--accent) 0%, var(--accent) 25%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
   z-index: 1;
 }
-.project-card:hover::before{ transform: scaleY(1); }
+.project-card:hover::before{ opacity: 1; }
 .project-card h3{ transition: color .3s ease; }
 .project-card:hover h3{ color: var(--accent); }
 .project-card-placeholder::before{ display: none; }
@@ -403,3 +416,176 @@ section h2{ font-size: clamp(32px, 4.4vw, 48px); }
 .tools-arrow:hover{ border-color: var(--accent); color: var(--accent); }
 .tools-arrow:active{ transform: scale(.94); }
 .tools-arrow:focus-visible{ outline: 2px solid var(--giallo); outline-offset: 2px; }
+
+/* PULSANTI EFFETTO VETRO (stile iPhone): fondo semitrasparente sfocato,
+   un riflesso chiaro in alto e un bordo sottile di luce. Il rosso resta
+   il colore dei pulsanti principali, solo reso "di vetro". */
+.btn,
+.tools-arrow,
+.nav a.nav-cta{
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+          backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    inset 0 -1px 0 rgba(0, 0, 0, .18),
+    0 8px 24px rgba(0, 0, 0, .28);
+  border-radius: 999px;
+}
+.btn-primary,
+.nav a.nav-cta{
+  background-color: rgba(199, 30, 35, .62);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%);
+}
+.btn-primary:hover,
+.nav a.nav-cta:hover{ background-color: rgba(199, 30, 35, .78); }
+.btn-outline,
+.tools-arrow{
+  background-color: rgba(255, 255, 255, .06);
+}
+.btn-outline{
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .10), rgba(255, 255, 255, .10)),
+    linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 55%);
+  background-size: 0% 100%, 100% 100%;
+}
+.btn-outline:hover,
+.btn-outline:focus-visible{ background-size: 100% 100%, 100% 100%; border-color: rgba(255, 255, 255, .32); }
+.tools-arrow:hover{ background-color: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .32); }
+.btn-primary::after{ left: 18%; right: 18%; bottom: 4px; border-radius: 2px; }
+
+/* BORDO CHE SEGUE IL MOUSE anche su tutti i pulsanti (come le card degli
+   strumenti). Sui pulsanti rossi la luce e' chiara, altrimenti rosso su
+   rosso non si vedrebbe. La posizione la aggiorna js/script.js. */
+.btn,
+.tools-arrow{ position: relative; overflow: hidden; isolation: isolate; }
+.btn::before,
+.tools-arrow::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(110px circle at var(--mx, 50%) var(--my, 50%), var(--accent) 0%, var(--accent) 25%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.btn-primary::before{
+  background: radial-gradient(110px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .9) 25%, transparent 75%);
+}
+.btn:hover::before,
+.tools-arrow:hover::before{ opacity: 1; }
+
+/* Pulsanti rossi: senza la sfumatura bianca, rosso pieno */
+.btn-primary,
+.nav a.nav-cta{ background-image: none; }
+
+/* Bordo che segue il mouse anche sull'interruttore della lingua */
+.lingua-switch::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(70px circle at var(--mx, 50%) var(--my, 50%), var(--accent) 0%, var(--accent) 25%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.lingua-switch:hover::before{ opacity: 1; }
+.lingua-switch:hover{ border-color: var(--border); }
+
+/* Bordo che segue il mouse anche sulle card della formazione */
+.edu-card{ position: relative; overflow: hidden; }
+.edu-card:hover{ border-color: var(--border); }
+.edu-card.edu-card-wip:hover{ border-color: var(--accent-dim); }
+.edu-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), var(--accent) 0%, var(--accent) 25%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.edu-card:hover::before{ opacity: 1; }
+
+/* PULSANTE TORNA SU: tondo, vetro trasparente, in basso a destra.
+   Al passaggio del mouse la freccia si "carica" di rosso dal basso verso
+   l'alto e, quando e' piena, si illumina. */
+.torna-su{
+  position: fixed;
+  right: calc(24px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text);
+  background: rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+          backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .25),
+    0 8px 24px rgba(0, 0, 0, .35);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .3s ease, transform .3s ease, border-color .3s ease, box-shadow .4s ease;
+}
+.torna-su.is-visibile{ opacity: 1; transform: none; }
+.torna-su[hidden]{ display: none !important; }
+.torna-su-freccia{
+  grid-area: 1 / 1;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.torna-su-carica{
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset .5s cubic-bezier(.4, 0, .2, 1), filter .3s ease;
+}
+/* la freccia rossa si disegna dal basso verso l'alto: prima l'asta, poi la punta */
+.torna-su:hover .torna-su-carica,
+.torna-su:focus-visible .torna-su-carica{
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 8px rgba(199, 30, 35, .8));
+  transition: stroke-dashoffset .8s cubic-bezier(.4, 0, .2, 1), filter .35s ease .75s;
+}
+.torna-su:hover,
+.torna-su:focus-visible{
+  border-color: rgba(255, 74, 79, .55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .25),
+    0 8px 24px rgba(0, 0, 0, .35),
+    0 0 18px rgba(199, 30, 35, .35);
+  transition: opacity .3s ease, transform .3s ease, border-color .3s ease .75s, box-shadow .4s ease .75s;
+}
+.torna-su:focus-visible{ outline: 2px solid var(--giallo); outline-offset: 3px; }
+@media (max-width: 720px){ .torna-su{ width: 46px; height: 46px; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); } }
