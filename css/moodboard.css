@@ -589,3 +589,31 @@ section h2{ font-size: clamp(32px, 4.4vw, 48px); }
 }
 .torna-su:focus-visible{ outline: 2px solid var(--giallo); outline-offset: 3px; }
 @media (max-width: 720px){ .torna-su{ width: 46px; height: 46px; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); } }
+
+/* Pulsante bordato: niente riempimento che scorre da sinistra al passaggio,
+   solo il vetro che si schiarisce un poco */
+.btn-outline{
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 55%);
+  background-size: 100% 100%;
+  transition: background-color .25s ease, border-color .2s ease;
+}
+.btn-outline:hover,
+.btn-outline:focus-visible{ background-size: 100% 100%; background-color: rgba(255, 255, 255, .11); }
+
+/* Pulsante rosso: niente linea gialla sotto il testo al passaggio */
+.btn-primary::after{ display: none; }
+
+/* Pulsante bordato: al passaggio il vetro si colora subito di rosso tenue */
+.btn-outline{ transition: background-color .15s ease, border-color .15s ease; }
+.btn-outline:hover,
+.btn-outline:focus-visible{ background-color: rgba(199, 30, 35, .32); }
+
+/* Pulsante bordato: dove si trova il mouse il rosso diventa piu' chiaro
+   (la posizione --mx/--my la aggiorna js/script.js) */
+.btn-outline:hover,
+.btn-outline:focus-visible{
+  background-image:
+    radial-gradient(90px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 110, 114, .55), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 55%);
+  background-size: 100% 100%, 100% 100%;
+}
